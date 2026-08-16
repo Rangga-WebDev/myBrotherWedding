@@ -8,6 +8,10 @@ import { weddingData } from "@/data/wedding";
 import { cinematicEase } from "@/lib/motion";
 
 import EventScheduleItem from "@/components/event/EventScheduleItem";
+import BotanicalDraw from "@/components/botanical/BotanicalDraw";
+import FlowerBloom from "@/components/botanical/FlowerBloom";
+import Flower3D from "@/components/botanical/Flower3D";
+import SceneTransition from "@/components/motion/SceneTransition";
 
 export default function WeddingEvent() {
   const reduceMotion = useReducedMotion();
@@ -52,9 +56,9 @@ export default function WeddingEvent() {
       ========================================== */}
 
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[7%] top-0 h-full w-px bg-[#8F7650]/[0.08]" />
+        <div className="absolute left-[7%] top-0 h-full w-px bg-[#8F7650]/8" />
 
-        <div className="absolute right-[7%] top-0 h-full w-px bg-[#8F7650]/[0.08]" />
+        <div className="absolute right-[7%] top-0 h-full w-px bg-[#8F7650]/8" />
 
         <div
           className="
@@ -124,6 +128,42 @@ export default function WeddingEvent() {
   "
         >
           {/* Decorative number */}
+
+          <FlowerBloom
+            className="pointer-events-none absolute left-1/2 top-1/2 w-[86vw] -translate-x-1/2 -translate-y-1/2 opacity-[0.06] md:w-[38vw]"
+            color="#8F7650"
+            petals={9}
+            strokeWidth={0.6}
+            delay={0.2}
+            duration={2.4}
+          />
+
+          <BotanicalDraw
+            variant="sprig"
+            className="pointer-events-none absolute left-1/2 top-6 h-16 -translate-x-1/2 opacity-40 md:h-24"
+            color="#B9985A"
+            strokeWidth={0.9}
+            delay={0.3}
+          />
+
+          <Flower3D
+            className="absolute left-[-14%] top-[18%] size-[46vw] opacity-20 md:left-[2%] md:size-[15vw] md:opacity-30"
+            color="#C6A6A2"
+            accent="#B9985A"
+            petals={7}
+            tilt={62}
+            spin={92}
+          />
+
+          <Flower3D
+            className="absolute bottom-[12%] right-[-12%] size-[42vw] opacity-20 md:right-[3%] md:size-[13vw] md:opacity-30"
+            color="#8F7650"
+            accent="#C6A6A2"
+            petals={6}
+            tilt={50}
+            spin={104}
+            delay={0.4}
+          />
 
           <motion.p
             className="
@@ -393,13 +433,13 @@ export default function WeddingEvent() {
     my-10
 
     flex
-    min-h-[420px]
+    min-h-105
     items-center
     justify-center
 
     md:col-span-6
     md:my-0
-    md:min-h-[560px]
+    md:min-h-140
   "
           >
             {/* Giant Number */}
@@ -421,7 +461,7 @@ export default function WeddingEvent() {
       md:text-[clamp(16rem,24vw,28rem)]
     "
               initial={{
-                opacity: 0,
+                opacity: reduceMotion ? 1 : 0,
                 scale: reduceMotion ? 1 : 0.92,
                 y: reduceMotion ? 0 : 30,
               }}
@@ -442,6 +482,16 @@ export default function WeddingEvent() {
               {day}
             </motion.p>
 
+            {/* Botanical crown around the date */}
+
+            <BotanicalDraw
+              variant="arc"
+              className="pointer-events-none absolute left-1/2 top-[6%] z-10 w-[74vw] max-w-125 -translate-x-1/2 opacity-45 md:w-[32vw] md:max-w-150"
+              color="#8F7650"
+              strokeWidth={0.8}
+              delay={0.45}
+            />
+
             {/* Outer Circle */}
 
             <motion.div
@@ -455,7 +505,7 @@ export default function WeddingEvent() {
 
       aspect-square
       w-[78vw]
-      max-w-[520px]
+      max-w-130
 
       -translate-x-1/2
       -translate-y-1/2
@@ -465,7 +515,7 @@ export default function WeddingEvent() {
       border-[#B9985A]/20
 
       md:w-[34vw]
-      md:max-w-[620px]
+      md:max-w-155
     "
               initial={{
                 opacity: 0,
@@ -620,7 +670,7 @@ export default function WeddingEvent() {
                 font-display
                 text-4xl
                 font-light
-                leading-[1]
+                leading-none
                 tracking-[-0.03em]
                 text-[#201B18]
                 md:text-6xl
@@ -635,6 +685,8 @@ export default function WeddingEvent() {
           </div>
         </motion.div>
       </div>
+
+      <SceneTransition color="#120F0E" height={130} variant="sweepReverse" />
     </section>
   );
 }

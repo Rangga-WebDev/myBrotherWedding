@@ -15,7 +15,21 @@ export const duration = {
   text: 1.2,
   photo: 1.6,
   cinematic: 2.1,
+  botanical: 1.8,
+  bloom: 2.0,
 } as const;
 
 /** Standard viewport config for scroll-reveal animations. */
 export const revealViewport = { once: true, amount: 0.2 } as const;
+
+/** Looser trigger for tall decorative elements that enter near the edge. */
+export const decorViewport = { once: true, amount: 0.05 } as const;
+
+/** Shared palette for the inline botanical illustration system. */
+export const botanicalPalette = {
+  gold: "#B9985A",
+  fadedGold: "#8F7650",
+  rose: "#C6A6A2",
+  pearl: "#F8F3EA",
+  wine: "#5A202A",
+} as const;

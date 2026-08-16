@@ -7,6 +7,8 @@ import { motion } from "motion/react";
 import { weddingData } from "@/data/wedding";
 import { cinematicEase } from "@/lib/motion";
 import CouplePerson from "@/components/couple/CouplePerson";
+import FloralDivider from "@/components/botanical/FloralDivider";
+import SceneTransition from "@/components/motion/SceneTransition";
 
 export default function CoupleSection() {
   const { groom, bride } = weddingData.couple;
@@ -90,58 +92,36 @@ export default function CoupleSection() {
         ========================================== */}
 
         <div className="relative py-16 md:py-24">
-          <motion.div
-            className="h-px origin-left bg-[#8F7650]/30"
-            initial={{
-              scaleX: 0,
-            }}
-            whileInView={{
-              scaleX: 1,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 1.5,
-              ease: cinematicEase,
-            }}
-          />
-
-          <motion.p
-            className="
-              font-display
-              absolute
-              left-1/2
-              top-1/2
-              -translate-x-1/2
-              -translate-y-1/2
-              bg-[#F2ECE1]
-              px-7
-              text-5xl
-              font-light
-              italic
-              text-[#B9985A]
-              md:text-7xl
-            "
-            initial={{
-              opacity: 0,
-              scale: 0.8,
-            }}
-            whileInView={{
-              opacity: 1,
-              scale: 1,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 1,
-              delay: 0.4,
-              ease: cinematicEase,
-            }}
-          >
-            &
-          </motion.p>
+          <FloralDivider color="#8F7650">
+            <motion.span
+              className="
+                font-display
+                text-5xl
+                font-light
+                italic
+                text-[#B9985A]
+                md:text-7xl
+              "
+              initial={{
+                opacity: 0,
+                scale: 0.8,
+              }}
+              whileInView={{
+                opacity: 1,
+                scale: 1,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 1,
+                delay: 0.4,
+                ease: cinematicEase,
+              }}
+            >
+              &
+            </motion.span>
+          </FloralDivider>
         </div>
 
         {/* =========================================
@@ -200,6 +180,8 @@ export default function CoupleSection() {
     to-[#120F0E]/10
   "
       />
+
+      <SceneTransition color="#120F0E" height={130} variant="sweepReverse" />
     </section>
   );
 }

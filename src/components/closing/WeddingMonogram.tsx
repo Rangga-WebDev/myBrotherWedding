@@ -5,6 +5,7 @@
 import { motion } from "motion/react";
 
 import { cinematicEase } from "@/lib/motion";
+import FlowerBloom from "@/components/botanical/FlowerBloom";
 
 type WeddingMonogramProps = {
   groomInitial: string;
@@ -60,6 +61,15 @@ export default function WeddingMonogram({
           border
           border-[#B9985A]/15
         "
+      />
+
+      <FlowerBloom
+        className="pointer-events-none absolute inset-0 size-full opacity-25"
+        color="#B9985A"
+        petals={10}
+        strokeWidth={0.6}
+        delay={0.5}
+        duration={2.4}
       />
 
       {/* initials */}

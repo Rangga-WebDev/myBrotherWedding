@@ -202,6 +202,132 @@ section {
 }
 
 /* =========================================
+   3D BOTANICAL SYSTEM
+   Real preserve-3d petals; CSS-driven so infinite
+   loops never block AnimatePresence exits.
+========================================= */
+
+@keyframes flower-spin-3d {
+  from {
+    transform: rotateX(var(--flower-tilt, 58deg)) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(var(--flower-tilt, 58deg)) rotateZ(360deg);
+  }
+}
+
+.flower-3d {
+  transform-style: preserve-3d;
+  animation: flower-spin-3d linear infinite;
+  will-change: transform;
+}
+
+.flower-3d-petal {
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+
+@keyframes petal-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 40px) rotateZ(8deg);
+  }
+}
+
+/* =========================================
+   BUTTERFLIES
+   Wings flap in real 3D; flight paths are CSS so the
+   infinite loops stay out of Motion's exit tracking.
+========================================= */
+
+@keyframes wing-flap-left {
+  0%,
+  100% {
+    transform: rotateY(-10deg);
+  }
+  50% {
+    transform: rotateY(-74deg);
+  }
+}
+
+@keyframes wing-flap-right {
+  0%,
+  100% {
+    transform: rotateY(10deg);
+  }
+  50% {
+    transform: rotateY(74deg);
+  }
+}
+
+.butterfly-wing-left {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: wing-flap-left ease-in-out infinite;
+  backface-visibility: visible;
+}
+
+.butterfly-wing-right {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: wing-flap-right ease-in-out infinite;
+  backface-visibility: visible;
+}
+
+@keyframes butterfly-flight {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(26px, -38px, 0) rotate(7deg);
+  }
+  50% {
+    transform: translate3d(64px, -12px, 0) rotate(-5deg);
+  }
+  75% {
+    transform: translate3d(34px, 28px, 0) rotate(6deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.butterfly-flight {
+  animation: butterfly-flight ease-in-out infinite;
+  will-change: transform;
+}
+
+/* =========================================
+   AMBIENT PETAL DRIFT
+   CSS-driven so the loop never participates in
+   AnimatePresence exit tracking (which would stall
+   the opening -> hero transition).
+========================================= */
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--petal-x, 12px), var(--petal-y, 80px), 0)
+      rotate(var(--petal-r, 20deg));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.petal-drift {
+  animation-name: petal-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* =========================================
    REDUCED-MOTION BASELINE
    Motion components also branch on useReducedMotion();
    this keeps CSS transitions/animations calm as a fallback.

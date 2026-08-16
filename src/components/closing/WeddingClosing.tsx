@@ -17,6 +17,10 @@ import { weddingData } from "@/data/wedding";
 import { cinematicEase } from "@/lib/motion";
 
 import WeddingMonogram from "@/components/closing/WeddingMonogram";
+import PetalField from "@/components/botanical/PetalField";
+import Flower3D from "@/components/botanical/Flower3D";
+import Butterfly from "@/components/botanical/Butterfly";
+import BotanicalDraw from "@/components/botanical/BotanicalDraw";
 
 export default function WeddingClosing() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -138,6 +142,42 @@ export default function WeddingClosing() {
       {/* =========================================
           FRAME
       ========================================== */}
+
+      <PetalField count={6} compact color="#C6A6A2" />
+
+      <Flower3D
+        className="absolute left-[-16%] top-[6%] size-[62vw] opacity-25 md:left-[2%] md:size-[20vw] md:opacity-35"
+        color="#C6A6A2"
+        accent="#B9985A"
+        tilt={60}
+        spin={76}
+      />
+
+      <BotanicalDraw
+        variant="bough"
+        className="pointer-events-none absolute right-[-8%] top-[-4%] z-10 w-[64vw] opacity-35 md:right-[-2%] md:w-[26vw] md:opacity-45"
+        color="#B9985A"
+        strokeWidth={0.9}
+        delay={0.4}
+        flip
+      />
+
+      <Butterfly
+        className="absolute right-[18%] top-[24%] z-10 w-14 opacity-70 md:right-[24%] md:w-20"
+        color="#C6A6A2"
+        accent="#B9985A"
+        flap={0.95}
+        drift={28}
+      />
+
+      <Butterfly
+        className="absolute left-[10%] bottom-[26%] z-10 w-12 opacity-55 md:left-[14%] md:w-16"
+        color="#B9985A"
+        accent="#8F7650"
+        flap={1.1}
+        drift={34}
+        delay={1.2}
+      />
 
       <motion.div
         className="
@@ -304,7 +344,7 @@ export default function WeddingClosing() {
             md:text-[clamp(7rem,11vw,11rem)]
           "
           initial={{
-            opacity: 0,
+            opacity: reduceMotion ? 1 : 0,
             y: reduceMotion ? 0 : 24,
           }}
           whileInView={{
@@ -397,7 +437,7 @@ export default function WeddingClosing() {
             md:text-[clamp(7rem,11vw,11rem)]
           "
           initial={{
-            opacity: 0,
+            opacity: reduceMotion ? 1 : 0,
             y: reduceMotion ? 0 : 24,
           }}
           whileInView={{

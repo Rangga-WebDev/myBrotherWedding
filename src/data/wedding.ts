@@ -75,7 +75,7 @@ export const weddingData = {
 
     music: "/music/Ari Lasso - Cinta Terakhir.mp3",
 
-    closing: "/images/closing/closing.jpg",
+    closing: "/images/closing/gallery-02.jpg",
 
     gallery: [
       {
@@ -83,28 +83,28 @@ export const weddingData = {
         alt: "Wedding moment 01",
       },
       {
-        src: "/images/gallery/gallery-02.jpg",
-        alt: "Wedding moment 02",
+        src: "/images/gallery/gallery-09.jpg",
+        alt: "Wedding moment 09",
       },
       {
         src: "/images/gallery/gallery-03.jpg",
         alt: "Wedding moment 03",
       },
       {
-        src: "/images/gallery/gallery-04.jpg",
-        alt: "Wedding moment 04",
+        src: "/images/gallery/gallery-10.jpg",
+        alt: "Wedding moment 10",
       },
       {
         src: "/images/gallery/gallery-05.jpg",
         alt: "Wedding moment 05",
       },
       {
-        src: "/images/gallery/gallery-06.jpg",
-        alt: "Wedding moment 06",
+        src: "/images/gallery/gallery-11.jpg",
+        alt: "Wedding moment 11",
       },
       {
-        src: "/images/gallery/gallery-07.jpg",
-        alt: "Wedding moment 07",
+        src: "/images/gallery/gallery-12.jpg",
+        alt: "Wedding moment 12",
       },
       {
         src: "/images/gallery/gallery-08.jpg",

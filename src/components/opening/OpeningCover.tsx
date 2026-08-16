@@ -10,10 +10,44 @@ import { useGuestName } from "@/hooks/useGuestName";
 import { cinematicEase } from "@/lib/motion";
 import RevealText from "@/components/motion/RevealText";
 import FadeReveal from "@/components/motion/FadeReveal";
+import PetalField from "@/components/botanical/PetalField";
+import FlowerBloom from "@/components/botanical/FlowerBloom";
 
 type OpeningCoverProps = {
   onOpen: () => void;
 };
+
+/* Wedge geometry for the blooming petal reveal. */
+const PETAL_COUNT = 7;
+
+const PETALS = Array.from({ length: PETAL_COUNT }, (_, index) => {
+  const sweep = 360 / PETAL_COUNT;
+  const start = sweep * index - 90;
+  const end = start + sweep;
+  const mid = ((start + end) / 2) * (Math.PI / 180);
+
+  const radius = 130;
+  const steps = 6;
+  const points = ["50% 50%"];
+
+  for (let step = 0; step <= steps; step += 1) {
+    const angle = ((start + (sweep * step) / steps) * Math.PI) / 180;
+    points.push(
+      `${(50 + radius * Math.cos(angle)).toFixed(2)}% ${(
+        50 +
+        radius * Math.sin(angle)
+      ).toFixed(2)}%`,
+    );
+  }
+
+  return {
+    clip: `polygon(${points.join(", ")})`,
+    dx: Math.cos(mid),
+    dy: Math.sin(mid),
+    spin: (index % 2 === 0 ? 1 : -1) * (10 + index * 1.5),
+    delay: 0.5 + index * 0.075,
+  };
+});
 
 export default function OpeningCover({ onOpen }: OpeningCoverProps) {
   const guestName = useGuestName();
@@ -23,117 +57,83 @@ export default function OpeningCover({ onOpen }: OpeningCoverProps) {
 
   return (
     <motion.section
-      className="fixed inset-0 z-50 overflow-hidden bg-[#120F0E] text-[#F8F3EA]"
-      initial={{
-        opacity: 1,
-      }}
-      exit={{
-        opacity: 0,
-      }}
+      className="fixed inset-0 z-50 perspective-[1800px] transform-3d"
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 1 }}
       transition={{
-        duration: 0.75,
-        delay: 0.45,
-        ease: cinematicEase,
+        duration: 0.1,
       }}
     >
       {/* =========================================
-          BACKGROUND IMAGE
+          BLOOMING PETAL REVEAL
+          The cover photograph is cut into radial petals that open
+          outward like a flower, uncovering the hero beneath.
       ========================================== */}
-      {/* =========================================
-    RESPONSIVE CINEMATIC BACKGROUND
-========================================== */}
 
-      <div className="absolute inset-0 overflow-hidden bg-[#120F0E]">
-        {/* BACKGROUND FILL */}
+      {PETALS.map((petal, index) => (
         <motion.div
-          className="absolute -inset-8"
-          initial={{
-            opacity: 0,
-            scale: 1.08,
-          }}
-          animate={{
-            opacity: 1,
-            scale: 1.04,
-          }}
+          key={petal.clip}
+          className="absolute inset-0 overflow-hidden bg-[#120F0E]"
+          style={{ clipPath: petal.clip }}
+          initial={{ x: 0, y: 0, scale: 1, rotate: 0, opacity: 1 }}
           exit={{
+            x: `${petal.dx * 78}%`,
+            y: `${petal.dy * 78}%`,
+            scale: 1.22,
+            rotate: petal.spin,
             opacity: 0,
-            scale: 1.08,
-          }}
-          transition={{
-            duration: 2.2,
-            ease: cinematicEase,
+            transition: {
+              duration: 1.85,
+              delay: petal.delay,
+              ease: [0.7, 0, 0.25, 1],
+            },
           }}
         >
+          {/* Blurred atmospheric fill */}
           <Image
             src={weddingData.media.cover}
             alt=""
             fill
-            sizes="100vw"
             aria-hidden="true"
-            className="
-        object-cover
-        object-center
-        blur-[22px]
-        scale-110
-        opacity-60
-      "
+            sizes="100vw"
+            className="scale-110 object-cover object-center opacity-60 blur-[22px]"
+          />
+
+          {/* Main photograph */}
+          <motion.div
+            className="absolute inset-0"
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 2.1, ease: cinematicEase }}
+          >
+            <Image
+              src={weddingData.media.cover}
+              alt={index === 0 ? `${groom.firstName} & ${bride.firstName}` : ""}
+              aria-hidden={index !== 0}
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </motion.div>
+
+          {/* Gold seam that catches light as the petal parts */}
+          <motion.div
+            className="absolute inset-0 border border-[#B9985A]/0"
+            exit={{
+              borderColor: "rgba(185,152,90,0.45)",
+              transition: { duration: 0.6, delay: petal.delay },
+            }}
           />
         </motion.div>
-
-        {/* MAIN IMAGE */}
-        <motion.div
-          className="
-      absolute
-      inset-0
-
-      lg:left-[18%]
-      lg:right-[4%]
-      lg:top-[2%]
-      lg:bottom-[2%]
-
-      xl:left-[23%]
-      xl:right-[6%]
-    "
-          initial={{
-            opacity: 0,
-            scale: 1.06,
-          }}
-          animate={{
-            opacity: 1,
-            scale: 1,
-          }}
-          exit={{
-            opacity: 0,
-            scale: 1.035,
-          }}
-          transition={{
-            duration: 2.1,
-            ease: cinematicEase,
-          }}
-        >
-          <Image
-            src={weddingData.media.cover}
-            alt={`${groom.firstName} & ${bride.firstName}`}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 80vw"
-            className="
-        object-cover
-        object-center
-
-        lg:object-contain
-        lg:object-center
-      "
-          />
-        </motion.div>
-      </div>
+      ))}
 
       {/* =========================================
           CINEMATIC OVERLAYS
       ========================================== */}
 
       <motion.div
-        className="absolute inset-0 bg-black/5"
+        className="pointer-events-none absolute inset-0 bg-black/5"
         initial={{
           opacity: 1,
         }}
@@ -147,8 +147,9 @@ export default function OpeningCover({ onOpen }: OpeningCoverProps) {
           duration: 0.8,
         }}
       />
-      <div
+      <motion.div
         className="
+    pointer-events-none
     absolute
     inset-0
     bg-linear-to-t
@@ -156,14 +157,29 @@ export default function OpeningCover({ onOpen }: OpeningCoverProps) {
     via-[#120F0E]/5
     to-[#120F0E]/15
   "
+        exit={{ opacity: 0, transition: { duration: 0.5 } }}
       />
-      <div
+      <motion.div
         className="
+    pointer-events-none
     absolute
     inset-0
     bg-[radial-gradient(circle_at_center,transparent_35%,rgba(18,15,14,0.42)_100%)]
   "
+        exit={{ opacity: 0, transition: { duration: 0.5 } }}
       />
+
+      {/* =========================================
+          DRIFTING PETALS
+      ========================================== */}
+
+      <motion.div
+        className="pointer-events-none absolute inset-0"
+        exit={{ opacity: 0, transition: { duration: 0.45 } }}
+      >
+        <PetalField count={7} compact />
+      </motion.div>
+
       {/* =========================================
           DECORATIVE FRAME
       ========================================== */}
@@ -180,7 +196,8 @@ export default function OpeningCover({ onOpen }: OpeningCoverProps) {
         }}
         exit={{
           opacity: 0,
-          scale: 1.01,
+          scale: 1.06,
+          transition: { duration: 0.55, ease: cinematicEase },
         }}
         transition={{
           duration: 1.4,
@@ -206,6 +223,7 @@ export default function OpeningCover({ onOpen }: OpeningCoverProps) {
         exit={{
           opacity: 0,
           y: -15,
+          transition: { duration: 0.5, ease: cinematicEase },
         }}
         transition={{
           duration: 1,
@@ -259,8 +277,10 @@ export default function OpeningCover({ onOpen }: OpeningCoverProps) {
     xl:px-14
   "
         exit={{
-          y: -25,
+          y: -60,
           opacity: 0,
+          scale: 0.94,
+          transition: { duration: 0.7, ease: cinematicEase },
         }}
         transition={{
           duration: 0.8,
@@ -284,6 +304,8 @@ export default function OpeningCover({ onOpen }: OpeningCoverProps) {
               ease: cinematicEase,
             }}
           />
+
+          <FlowerBloom className="size-6 shrink-0 md:size-7" delay={1.1} />
 
           <FadeReveal delay={0.8}>
             <p className="text-[8px] uppercase tracking-[0.48em] text-[#F8F3EA]/75 md:text-[9px]">
@@ -349,6 +371,12 @@ export default function OpeningCover({ onOpen }: OpeningCoverProps) {
             <span className="font-display text-5xl font-light italic text-[#B9985A] md:text-7xl">
               &
             </span>
+
+            <FlowerBloom
+              className="size-10 shrink-0 md:size-14"
+              petals={6}
+              delay={1.45}
+            />
           </motion.div>
 
           <h1

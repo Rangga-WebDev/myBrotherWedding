@@ -15,6 +15,10 @@ import { weddingData } from "@/data/wedding";
 import { cinematicEase } from "@/lib/motion";
 
 import GalleryImage from "@/components/gallery/GalleryImage";
+import CinematicFrame from "@/components/gallery/CinematicFrame";
+import FlowerBloom from "@/components/botanical/FlowerBloom";
+import BotanicalDraw from "@/components/botanical/BotanicalDraw";
+import SceneTransition from "@/components/motion/SceneTransition";
 
 export default function WeddingGallery() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -43,7 +47,7 @@ export default function WeddingGallery() {
       className="
         relative
         isolate
-        overflow-hidden
+        overflow-x-clip
 
         bg-[#F2ECE1]
         px-6
@@ -189,7 +193,7 @@ export default function WeddingGallery() {
                 md:text-[clamp(9rem,12vw,16rem)]
               "
               initial={{
-                opacity: 0,
+                opacity: reduceMotion ? 1 : 0,
                 y: reduceMotion ? 0 : 24,
               }}
               whileInView={{
@@ -226,7 +230,7 @@ export default function WeddingGallery() {
                 md:text-[clamp(9rem,12vw,16rem)]
               "
               initial={{
-                opacity: 0,
+                opacity: reduceMotion ? 1 : 0,
                 y: reduceMotion ? 0 : 24,
               }}
               whileInView={{
@@ -264,6 +268,10 @@ export default function WeddingGallery() {
             src={gallery[0].src}
             alt={gallery[0].alt}
             number="01 / TOGETHER"
+            parallax={85}
+            tilt={9}
+            reveal="bloom"
+            ornament="bough"
             className="
               aspect-2/3
 
@@ -274,6 +282,7 @@ export default function WeddingGallery() {
 
           <motion.div
             className="
+              relative
               self-end
 
               md:col-span-4
@@ -296,7 +305,15 @@ export default function WeddingGallery() {
               ease: cinematicEase,
             }}
           >
-            <p className="font-display text-4xl font-light italic leading-none text-[#8F7650] md:text-5xl">
+            <FlowerBloom
+              className="pointer-events-none absolute -right-6 -top-16 size-40 opacity-[0.18] md:-right-10 md:size-56"
+              color="#C6A6A2"
+              petals={8}
+              strokeWidth={0.7}
+              delay={0.3}
+            />
+
+            <p className="font-display relative text-4xl font-light italic leading-none text-[#8F7650] md:text-5xl">
               Every photograph
               <br />
               holds a piece
@@ -325,6 +342,10 @@ export default function WeddingGallery() {
             src={gallery[1].src}
             alt={gallery[1].alt}
             number="02 / STORY"
+            parallax={45}
+            tilt={-7}
+            reveal="blindsH"
+            pieces={5}
             className="
               aspect-3/2
 
@@ -337,6 +358,10 @@ export default function WeddingGallery() {
             src={gallery[2].src}
             alt={gallery[2].alt}
             number="03 / LOVE"
+            parallax={105}
+            tilt={11}
+            reveal="iris"
+            ornament="butterfly"
             className="
               aspect-4/5
 
@@ -352,16 +377,10 @@ export default function WeddingGallery() {
         ========================================== */}
 
         <div className="my-32 md:my-52">
-          <GalleryImage
+          <CinematicFrame
             src={gallery[3].src}
             alt={gallery[3].alt}
-            number="04 / FOREVER"
-            className="
-              aspect-4/5
-
-              sm:aspect-16/10
-              md:aspect-16/8
-            "
+            caption="04 / FOREVER"
           />
         </div>
 
@@ -399,6 +418,14 @@ export default function WeddingGallery() {
             <p className="text-[8px] uppercase tracking-[0.45em] text-[#8F7650]">
               The Story
             </p>
+
+            <BotanicalDraw
+              variant="sprig"
+              className="mt-6 h-20 opacity-60 md:h-28"
+              color="#8F7650"
+              strokeWidth={1}
+              delay={0.2}
+            />
           </div>
 
           <div className="md:col-span-8 md:col-start-5">
@@ -446,6 +473,10 @@ export default function WeddingGallery() {
             src={gallery[4].src}
             alt={gallery[4].alt}
             number="05 / US"
+            parallax={95}
+            tilt={-10}
+            reveal="blinds"
+            pieces={4}
             className="
               aspect-3/4
 
@@ -458,6 +489,9 @@ export default function WeddingGallery() {
             src={gallery[5].src}
             alt={gallery[5].alt}
             number="06 / ALWAYS"
+            parallax={50}
+            tilt={8}
+            reveal="veil"
             className="
               aspect-2/3
 
@@ -487,6 +521,10 @@ export default function WeddingGallery() {
             src={gallery[6].src}
             alt={gallery[6].alt}
             number="07 / MOMENT"
+            parallax={70}
+            tilt={-9}
+            reveal="shutter"
+            ornament="both"
             className="
               aspect-3/2
 
@@ -498,6 +536,9 @@ export default function WeddingGallery() {
             src={gallery[7].src}
             alt={gallery[7].alt}
             number="08 / FOREVER"
+            parallax={110}
+            tilt={12}
+            reveal="mosaic"
             className="
               aspect-4/5
 
@@ -572,6 +613,8 @@ export default function WeddingGallery() {
           </p>
         </motion.div>
       </div>
+
+      <SceneTransition color="#120F0E" height={130} variant="sweepReverse" />
     </section>
   );
 }

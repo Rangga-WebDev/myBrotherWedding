@@ -17,6 +17,9 @@ import { getCountdown, type CountdownTime } from "@/lib/countdown";
 import { cinematicEase } from "@/lib/motion";
 
 import CountdownUnit from "@/components/countdown/CountdownUnit";
+import FlowerBloom from "@/components/botanical/FlowerBloom";
+import Flower3D from "@/components/botanical/Flower3D";
+import SceneTransition from "@/components/motion/SceneTransition";
 
 export default function WeddingCountdown() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -103,6 +106,40 @@ export default function WeddingCountdown() {
 
         <div className="absolute inset-y-0 left-3/4 w-px bg-[#F8F3EA]/[0.035]" />
       </div>
+
+      {/* =========================================
+          FAINT ROTATING BLOOM
+      ========================================== */}
+
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 w-[110vw] -translate-x-1/2 -translate-y-1/2 opacity-[0.05] md:w-[52vw]"
+        animate={reduceMotion ? undefined : { rotate: 360 }}
+        transition={
+          reduceMotion
+            ? undefined
+            : { duration: 190, repeat: Infinity, ease: "linear" }
+        }
+      >
+        <FlowerBloom
+          color="#C6A6A2"
+          petals={10}
+          strokeWidth={0.5}
+          delay={0.2}
+        />
+      </motion.div>
+
+      {/* =========================================
+          DIMENSIONAL FLOWERS
+      ========================================== */}
+
+      <Flower3D
+        className="absolute left-[-18%] top-[4%] size-[54vw] opacity-25 md:left-[-4%] md:size-[19vw] md:opacity-30"
+        color="#5A202A"
+        accent="#B9985A"
+        tilt={42}
+        spin={80}
+      />
 
       {/* =========================================
           HUGE BACKGROUND TYPOGRAPHY
@@ -216,7 +253,7 @@ export default function WeddingCountdown() {
               md:text-[clamp(9rem,13vw,16rem)]
             "
             initial={{
-              opacity: 0,
+              opacity: reduceMotion ? 1 : 0,
               y: reduceMotion ? 0 : 24,
               scale: reduceMotion ? 1 : 0.97,
             }}
@@ -395,6 +432,8 @@ export default function WeddingCountdown() {
       ========================================== */}
 
       <div className="film-grain pointer-events-none absolute inset-0 z-20 opacity-[0.025]" />
+
+      <SceneTransition color="#F2ECE1" height={130} />
     </section>
   );
 }

@@ -3,11 +3,21 @@
 "use client";
 
 import Image from "next/image";
+import { useRef } from "react";
 
-import { motion, useReducedMotion } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 
 import { cinematicEase } from "@/lib/motion";
 import ImageReveal from "@/components/motion/ImageReveal";
+import BotanicalDraw from "@/components/botanical/BotanicalDraw";
+import Butterfly from "@/components/botanical/Butterfly";
+import FlowerBloom from "@/components/botanical/FlowerBloom";
 
 type CouplePersonProps = {
   type: "groom" | "bride";
@@ -39,8 +49,54 @@ export default function CouplePerson({
 
   const isBride = type === "bride";
 
+  const articleRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: articleRef,
+    offset: ["start end", "end start"],
+  });
+
+  const imageYRaw = useTransform(scrollYProgress, [0, 1], [70, -70]);
+  const nameYRaw = useTransform(scrollYProgress, [0, 1], [-38, 38]);
+
+  /* Portrait swings through a shallow 3D arc as it crosses the viewport. */
+  const rotateYRaw = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    isBride ? [-11, 0, 11] : [11, 0, -11],
+  );
+  const rotateXRaw = useTransform(scrollYProgress, [0, 0.5, 1], [6, 0, -6]);
+  const zRaw = useTransform(scrollYProgress, [0, 0.5, 1], [-70, 0, -70]);
+
+  const imageYSpring = useSpring(imageYRaw, {
+    stiffness: 120,
+    damping: 30,
+    mass: 0.4,
+  });
+
+  const rotateYSpring = useSpring(rotateYRaw, {
+    stiffness: 90,
+    damping: 26,
+    mass: 0.5,
+  });
+
+  const rotateXSpring = useSpring(rotateXRaw, {
+    stiffness: 90,
+    damping: 26,
+    mass: 0.5,
+  });
+
+  const zSpring = useSpring(zRaw, { stiffness: 90, damping: 28, mass: 0.5 });
+
+  const imageY = reduceMotion ? 0 : imageYSpring;
+  const nameY = reduceMotion ? 0 : nameYRaw;
+  const rotateY = reduceMotion ? 0 : rotateYSpring;
+  const rotateX = reduceMotion ? 0 : rotateXSpring;
+  const translateZ = reduceMotion ? 0 : zSpring;
+
   return (
     <article
+      ref={articleRef}
       className={`
         relative
         grid
@@ -96,6 +152,7 @@ export default function CouplePerson({
       <div
         className={`
           relative
+          perspective-[1400px]
           ${
             isBride
               ? "md:col-start-2 md:col-end-7 md:row-start-1"
@@ -103,14 +160,16 @@ export default function CouplePerson({
           }
         `}
       >
-        <ImageReveal>
+        <ImageReveal variant={isBride ? "bloom" : "iris"}>
           <motion.div
             className="
       relative
       aspect-3/4
       w-full
       overflow-hidden
+      transform-3d
     "
+            style={{ rotateY, rotateX, z: translateZ }}
             initial={{
               scale: reduceMotion ? 1 : 1.06,
             }}
@@ -126,16 +185,22 @@ export default function CouplePerson({
               ease: cinematicEase,
             }}
           >
-            <Image
-              src={image}
-              alt={fullName}
-              fill
-              sizes="(max-width: 768px) 100vw, 45vw"
-              className="
-        object-cover
-        object-center
-      "
-            />
+            {/* Oversized so continuous parallax never exposes an edge */}
+            <motion.div
+              className="absolute inset-x-0 inset-y-[-14%]"
+              style={{ y: imageY }}
+            >
+              <Image
+                src={image}
+                alt={fullName}
+                fill
+                sizes="(max-width: 768px) 100vw, 45vw"
+                className="
+          object-cover
+          object-center
+        "
+              />
+            </motion.div>
 
             {/* Warm editorial tone */}
             <div
@@ -159,6 +224,47 @@ export default function CouplePerson({
             />
           </motion.div>
         </ImageReveal>
+
+        {/* Botanical motif — structured stem for the groom, bloom for the bride */}
+
+        <BotanicalDraw
+          variant="bough"
+          className={`pointer-events-none absolute -top-8 z-30 w-[52%] opacity-60 md:-top-12 ${
+            isBride ? "-right-6 md:-right-10" : "-left-6 md:-left-10"
+          }`}
+          color="#F2ECE1"
+          strokeWidth={1.1}
+          delay={0.6}
+          flip={isBride}
+        />
+
+        <Butterfly
+          className={`absolute bottom-[14%] z-30 w-12 opacity-90 md:w-16 ${
+            isBride ? "-left-4 md:-left-8" : "-right-4 md:-right-8"
+          }`}
+          color="#F2ECE1"
+          accent="#B9985A"
+          flap={isBride ? 1 : 0.85}
+          drift={isBride ? 27 : 23}
+          delay={0.8}
+        />
+
+        {isBride ? (
+          <FlowerBloom
+            className="absolute -right-6 -top-8 size-16 md:-right-12 md:-top-12 md:size-24"
+            color="#C6A6A2"
+            petals={7}
+            delay={0.5}
+          />
+        ) : (
+          <BotanicalDraw
+            variant="sprig"
+            className="absolute -left-5 -top-10 h-24 opacity-70 md:-left-10 md:-top-14 md:h-36"
+            color="#8F7650"
+            strokeWidth={1.1}
+            delay={0.5}
+          />
+        )}
 
         {/* Decorative photo number */}
 
@@ -226,6 +332,7 @@ export default function CouplePerson({
           delay: 0.2,
           ease: cinematicEase,
         }}
+        style={{ y: nameY }}
       >
         {/* Label */}
 

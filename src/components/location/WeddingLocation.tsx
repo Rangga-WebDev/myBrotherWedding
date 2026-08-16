@@ -18,6 +18,8 @@ import { cinematicEase } from "@/lib/motion";
 
 import ImageReveal from "@/components/motion/ImageReveal";
 import LocationButton from "@/components/location/LocationButton";
+import BotanicalDraw from "@/components/botanical/BotanicalDraw";
+import SceneTransition from "@/components/motion/SceneTransition";
 
 export default function WeddingLocation() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -68,6 +70,15 @@ export default function WeddingLocation() {
       "
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-28 bg-linear-to-b from-[#F2ECE1]/10 to-transparent" />
+
+      <BotanicalDraw
+        variant="branch"
+        className="pointer-events-none absolute right-[-10%] top-6 z-0 w-[70vw] opacity-25 md:right-[3%] md:w-[30vw] md:opacity-35"
+        color="#8F7650"
+        strokeWidth={0.9}
+        delay={0.2}
+        flip
+      />
 
       {/* =========================================
           BACKGROUND TYPOGRAPHY
@@ -220,7 +231,7 @@ export default function WeddingLocation() {
               md:text-[clamp(9rem,12vw,16rem)]
             "
             initial={{
-              opacity: 0,
+              opacity: reduceMotion ? 1 : 0,
               y: reduceMotion ? 0 : 24,
               scale: reduceMotion ? 1 : 0.97,
             }}
@@ -263,7 +274,7 @@ export default function WeddingLocation() {
               md:col-start-1
             "
           >
-            <ImageReveal curtainColor="#120F0E">
+            <ImageReveal curtainColor="#120F0E" variant="veil">
               <div
                 className="
                   relative
@@ -601,6 +612,8 @@ export default function WeddingLocation() {
           </p>
         </motion.div>
       </div>
+
+      <SceneTransition color="#F2ECE1" height={130} />
     </section>
   );
 }
